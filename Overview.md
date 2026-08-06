@@ -1,6 +1,6 @@
 # Overview
 
-The Overview is the app's home screen. It shows one tile per page of the app, each summarizing that page's population by usage. Tiles paint from the stored snapshot described under [Team versus personal numbers](#team-versus-personal-numbers), then update in place once fresh numbers arrive.
+The Overview is the app's home screen. It shows one tile per page of the app, each summarizing that page's population by usage. Tiles paint from a cached snapshot, then update in place once fresh numbers arrive.
 
 ## Reading a tile
 
@@ -51,9 +51,3 @@ Two controls can appear in the toolbar, both off in a default installation:
 Thresholds are not editable here; they belong to a page and are edited from it. A **Settings** button sits below the tiles and opens the dialog described in [[Settings]].
 
 Scope, timeframe, filters, and thresholds are shared app-wide, so whatever is set on the Overview carries into a page opened from a **View** button, and vice versa. Since the Overview has no timeframe picker, the timeframe in force is whichever one was last set on a page, or, for a user who has never set one, the published team default, or failing that the last two hours.
-
-## Team versus personal numbers
-
-Tiles blend the shared team snapshot with each user's own numbers, decided per page and per half of the tile. Where a user is still on the team default, the tile shows the shared snapshot that any teammate keeps refreshed; where a user has their own thresholds or filters, the tile shows their own numbers. The two halves of one tile can come from different sources, such as a shared high tally beside a personal low tally, and the **as of** label then reports the older half. Changing **Filter scope** counts as customization, so the Overview then reports personal numbers throughout.
-
-Once the on-open refresh has run and its queries have succeeded, the tiles show the current user's own live numbers. If the refresh is skipped because the snapshot is under five minutes old, or a query fails, the blended snapshot stays on screen.
