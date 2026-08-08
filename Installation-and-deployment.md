@@ -4,7 +4,7 @@ Capacity & Utilization is deployed to a Dynatrace tenant from source using the D
 
 ## Prerequisites
 
-- Node.js 20 or later, with npm (npm ships with Node).
+- Node.js 22.12 or later, with npm (npm ships with Node). Node 24 LTS is recommended. Node 20 and Node 25 have both reached end of life and will not build the project.
 - A Dynatrace SaaS environment.
 - Permission to deploy AppEngine apps to that environment. Where that permission is not available, an environment admin can grant it or run the deployment.
 
@@ -18,10 +18,10 @@ cd capacity-and-utilization
 ## 2. Install dependencies
 
 ```
-npm install
+npm ci
 ```
 
-This also installs the `dt-app` CLI locally, so no global install is needed.
+This also installs the `dt-app` CLI locally, so no global install is needed. `npm ci` installs the exact versions recorded in `package-lock.json`; use `npm install` only when changing dependencies.
 
 ## 3. Create `app.config.local.json`
 
