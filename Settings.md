@@ -17,7 +17,7 @@ Two details are worth knowing:
 
 For users with permission to write this app's settings objects at environment scope, the dialog shows **Save current setup as team default**, which makes the current scope, timeframe, host filter, columns, thresholds, and settings the shared baseline everyone inherits. It also clears the publisher's own personal overrides, since their view becomes the new baseline. A matching **Reset saved team default** puts the team back on the app's built-in defaults; it asks for a second click to confirm. These two are the only actions in the app that change what other people inherit.
 
-Publishing is silent about failure. Where the environment refuses the write, the published configuration is kept for the publisher alone and teammates stay on the previous baseline, with no message either way.
+Where the environment refuses the write, the dialog says so. The published configuration is kept for the publisher alone, teammates stay on the previous baseline, and a message appears under the buttons. Reset failures are reported the same way.
 
 Both buttons appear only for users with that permission; everyone else sees a note that the team default is managed by admins. A regular user can still change every part of their own view. When a team default exists, the dialog names who set it and when.
 
