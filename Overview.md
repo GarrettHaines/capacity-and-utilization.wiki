@@ -25,7 +25,7 @@ The footer reports the in-scope population and how fresh the snapshot is, for ex
 A tile does not always show bars:
 
 - A spinner with **Loading…** while the tile is being computed for the first time. A tile that already has numbers keeps showing them during a refresh.
-- **Not computed yet**, whenever no usable snapshot exists: none stored, only one half of the tile recorded, or nothing in scope. Opening the page computes it. The message also points at a **Refresh all** action, which is not present on this screen.
+- **Not computed yet**, whenever no usable snapshot exists: none stored, only one half of the tile recorded, or nothing in scope. Opening the page computes it.
 - **Currently unavailable.** for the Kubernetes and Scaling placeholders.
 
 A failed query leaves the previous numbers in place rather than blanking the tile, so a stale tile is possible after an environment or permission problem.
@@ -36,8 +36,7 @@ There is no manual refresh control on this screen. Refreshes happen on their own
 
 - On opening the Overview, when any enabled tile's snapshot is older than five minutes. The check covers Compute and Disk together, so one stale tile recomputes both.
 - Immediately on any change to scope, timeframe, filters, or thresholds, regardless of snapshot age.
-
-Other settings that change the numbers (the measurement window, **Match the page timeframe for usage stats**, **Data resolution**, and **Host names**) do not trigger a refresh here, and the existing snapshot still counts as fresh for five minutes. Opening the page in question recomputes it.
+- Immediately on any change to the measurement window, **Match the page timeframe for usage stats**, **Data resolution**, or **Host names**, since all four change the numbers the tiles report.
 
 The **as of** label reports when the counts were recorded, not the period the data covers. A tile whose high and low halves were computed at different times reports the older of the two.
 
