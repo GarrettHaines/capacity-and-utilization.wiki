@@ -4,14 +4,15 @@ The disk page reports on disks worth attention: those about to fill, those sitti
 
 ## High, low, and normal
 
-A **High / Low / Normal** toggle sits at the left of the toolbar above the table. High lists disks that are full or filling toward it, Low lists disks that are underused and could be reclaimed or shrunk, and Normal lists in-scope disks that tripped no threshold at all. Each tab keeps its own column layout. High and Low keep independent thresholds and can be tuned separately; Normal has no thresholds of its own, since it is simply what neither the High nor the Low thresholds caught.
+A **High usage / Low usage / Normal** toggle sits at the left of the toolbar above the table. High usage lists disks that are full or filling toward it, Low usage lists disks that are underused and could be reclaimed or shrunk, and Normal lists in-scope disks that tripped no threshold at all. Each tab keeps its own column layout. High usage and Low usage keep independent thresholds and can be tuned separately; Normal has no thresholds of its own, since it is simply what neither the high nor the low thresholds caught.
 
-A disk already at 100% that the High tab's size limit excludes still appears in High, subdued and badged **size limit**. It is shown for context only and is left out of the tab count and the flagged totals, so the three tabs can add up to less than the in-scope population. On the Overview it gets its own **At capacity (size limit)** bar.
+A disk already at 100% that the High usage tab's size limit excludes still appears in High usage, subdued and badged **size limit**. It is shown for context only and is left out of the tab count and the flagged totals, so the three tabs can add up to less than the in-scope population. On the Overview it gets its own **At capacity (size limit)** bar.
 
 ## Columns
 
-The default layout is **Host**, **Disk**, **Used %**, **Used**, **Allocated**, **Avg IOPS**, **Daily Δ%**, **Full in**, with **Daily Δ** available but hidden. Adding, hiding, and reordering are described in [[Columns]].
+The default layout is **Host**, **Disk**, **Filesystem**, **Used %**, **Used**, **Allocated**, **Avg IOPS**, **Daily Δ%**, **Full in**, with **Daily Δ** available but hidden. Adding, hiding, and reordering are described in [[Columns]].
 
+- **Filesystem**: the filesystem type the disk is formatted with, such as `ext4`, `xfs`, or `NTFS`, read from the disk entity rather than from a metric. Older OneAgents do not report it, so a dash here means the type is unknown rather than absent.
 - **Used %**: the current fill level, from the most recent reading inside the page timeframe. Values are rounded to the nearest whole number, with `0%` and `100%` reserved for genuinely empty and genuinely full disks: a disk holding a trace of data reads `<1%`, and a disk just short of full reads `>99%`.
 - **Used**: space consumed.
 - **Allocated**: the disk's total size. When the monitored data does not report available space, this figure is estimated from the used bytes and the fill percentage; it reads as a dash when it cannot be derived at all.
@@ -28,7 +29,7 @@ A longer window lets slow but real growth register instead of reading `99y+`. A 
 
 ## Excluding disks that are no longer growing
 
-**Exclude disks that are no longer growing**, under **Other filters** in the Filters menu, drops any disk whose fill trend over the measurement window is flat or declining, regardless of how full it currently is. It removes those disks from scope entirely (from High, Low, and Normal alike, and from the in-scope count), and it is the one setting that can suppress a disk sitting at 100%.
+**Exclude disks that are no longer growing**, under **Other filters** in the Filters menu, drops any disk whose fill trend over the measurement window is flat or declining, regardless of how full it currently is. It removes those disks from scope entirely (from High usage, Low usage, and Normal alike, and from the in-scope count), and it is the one setting that can suppress a disk sitting at 100%.
 
 The common case is a disk that is full on purpose and holds steady, such as a backup or archive volume that is no longer written to. Left alone it reports as at capacity even though it is behaving as intended. Turning this on removes disks like that while keeping disks that have recently filled or are actively filling. Because it tests the trend rather than the level, it is not limited to disks at exactly 100%. A brand-new disk with too little history to fit a trend is treated as unknown, not stagnant, so it is kept.
 
@@ -51,6 +52,6 @@ A host that has stopped reporting but still has a reading inside the timeframe d
 
 ## Examples
 
-**By time till full** is already on for High at 120 days. Lowering it to 30 days adds disks whose trend puts them at 100% within a month; seeing only those means turning **By % used** off or switching the tab to **Matches all conditions**, since the default combines the two with **Matches any condition**. Sorting by **Full in** descending, the direction that lists `0d` first, brings the most urgent to the top. Filter and threshold details are in [[Filtering and scope]].
+**By time till full** is already on for High usage at 120 days. Lowering it to 30 days adds disks whose trend puts them at 100% within a month; seeing only those means turning **By % used** off or switching the tab to **Matches all conditions**, since the default combines the two with **Matches any condition**. Sorting by **Full in** descending, the direction that lists `0d` first, brings the most urgent to the top. Filter and threshold details are in [[Filtering and scope]].
 
-Out of the box, Low reports disks at or below 50% used **and** with a projected runway of ten years or more, limited to disks of at least 250 GB. Raising that size floor (to 500 GB, say) turns the list into large disks barely in use, which is where reclaiming space pays off.
+Out of the box, Low usage reports disks at or below 50% used **and** with a projected runway of ten years or more, limited to disks of at least 250 GB. Raising that size floor (to 500 GB, say) turns the list into large disks barely in use, which is where reclaiming space pays off.
