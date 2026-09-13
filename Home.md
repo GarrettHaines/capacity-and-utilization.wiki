@@ -9,7 +9,7 @@ Capacity & Utilization is a Dynatrace AppEngine application that reports on disk
 
 ## High, low, and normal
 
-Each page reports in three tabs. **High** lists resources that are overutilized: filling up, running hot, or already maxed out. **Low** lists resources that are underutilized: nearly empty or barely worked. **Normal** lists the remaining in-scope resources, the ones that tripped no threshold at all. The thresholds that separate high from low are configurable, so the meaning of "high" and "low" can be set to fit a given environment.
+Each page reports in three tabs. **High usage** lists resources that are overutilized: filling up, running hot, or already maxed out. **Low usage** lists resources that are underutilized: nearly empty or barely worked. **Normal** lists the remaining in-scope resources, the ones that tripped no threshold at all. The thresholds that separate high from low are configurable, so the meaning of "high" and "low" can be set to fit a given environment.
 
 Every record produces at most one finding, so a resource appears in exactly one tab.
 
