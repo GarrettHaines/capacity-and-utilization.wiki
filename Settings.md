@@ -19,7 +19,7 @@ For users with permission to write this app's settings objects at environment sc
 
 Where the environment refuses the write, the dialog says so. The published configuration is kept for the publisher alone, teammates stay on the previous baseline, and a message appears under the buttons. Reset failures are reported the same way.
 
-Both buttons appear only for users with that permission; everyone else sees a note that the team default is managed by admins. A regular user can still change every part of their own view. When a team default exists, the dialog names who set it and when.
+The whole **Team default** section appears only for users with that permission; for everyone else it is absent from the dialog. A regular user can still change every part of their own view. When a team default exists, the dialog names who set it and when.
 
 ## The settings
 
@@ -29,21 +29,19 @@ Both buttons appear only for users with that permission; everyone else sees a no
 
 **Host names.** **Display name**, the Dynatrace entity name, or **Detected name**, the name the OneAgent detected on the host. The default is **Display name**. This also decides which name host name rules match against.
 
-**Filter scope.** How widely the Filters menu applies: **All pages** uses one filter everywhere and adds a Filters button to the Overview; **Per page**, the default, shares one filter across a page's High, Low, and Normal tabs while keeping pages independent; **Per tab** gives the High and Low tabs a filter each, with Normal reusing whichever of the two was last selected. This setting also preselects the reach offered when a tag column is added, and decides how far a shared tag-column name reaches. Changing it means the Overview reports personal rather than shared numbers.
+**Filter scope.** How widely the Filters menu applies: **All pages** uses one filter everywhere and adds a Filters button to the Overview; **Per page**, the default, shares one filter across a page's High usage, Low usage, and Normal tabs while keeping pages independent; **Per tab** gives the High usage and Low usage tabs a filter each, with Normal reusing whichever of the two was last selected. This setting also preselects the reach offered when a custom column is added, and decides how far a shared tag-column name reaches. Changing it means the Overview reports personal rather than shared numbers.
 
-**Data resolution.** **Balanced** by default, with **High** and **Fast** alternatives. This trades accuracy for speed on live queries: a lower resolution samples each window into fewer, coarser buckets, so a refresh scans less data and returns faster. The cost is peak fidelity: since each bucket is an average, P95 and maximum read lower and brief spikes can be missed, which matters most on the High tab. **Fast** helps most in large environments where refreshes feel slow. This affects live refreshes only, not results already stored.
-
-**Show fields of hidden columns in the filter.** Off by default, meaning hiding a column on a tab also hides its threshold field on that tab, so the Thresholds menu shows only what is on screen. Turning it on shows a field for every column regardless of layout.
+**Data resolution.** **Balanced** by default, with **High** and **Fast** alternatives. This trades accuracy for speed on live queries: a lower resolution samples each window into fewer, coarser buckets, so a refresh scans less data and returns faster. The cost is peak fidelity: since each bucket is an average, P95 and maximum read lower and brief spikes can be missed, which matters most on the High usage tab. **Fast** helps most in large environments where refreshes feel slow. This affects live refreshes only, not results already stored.
 
 **Show the scope dropdown.** Off by default, so every report covers all hosts. Turning it on adds the toolbar dropdown that narrows findings to a management zone or segment.
 
 **Hide hosts that are currently offline.** Off by default: a host that is not currently reporting still appears, subdued and badged **offline** with how long it has been dark. Turning it on removes offline hosts from the tables entirely. A host counts as offline after fifteen minutes without data. The subdued styling itself is not configurable.
 
-The eight options above are draft state and take effect on **Save**.
+The seven options above are draft state and take effect on **Save**.
 
 ## Resets
 
-Two reset buttons sit at the bottom of the dialog. **Reset settings to defaults** clears just the options above and returns them to the team default. **Reset all to defaults** clears every personal override across the app (filters, thresholds, columns, and settings) and returns scope, timeframe, and the host filter to the team default; it asks for a second click to confirm and then closes the dialog.
+Two reset buttons sit at the bottom of the dialog. **Reset these settings** clears just the options above and returns them to the team default. **Reset all to defaults** clears every personal override across the app (filters, thresholds, columns, and settings) and returns scope, timeframe, and the host filter to the team default; it asks for a second click to confirm and then closes the dialog.
 
 Both resets apply immediately rather than on **Save**, and **Cancel** does not undo them.
 
