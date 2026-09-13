@@ -12,9 +12,9 @@ The bars break the in-scope population into severities and are ordered by count,
 - **High usage**: overutilized.
 - **Low usage**: underutilized.
 - **Normal**: tripped no threshold.
-- **At capacity (size limit)**: appears only when such records exist. These are disks at 100% that the High tab's size limit excludes. They are shown for context and are not counted as findings; hovering the bar explains this.
+- **At capacity (size limit)**: appears only when such records exist. These are disks at 100% that the High usage tab's size limit excludes. They are shown for context and are not counted as findings; hovering the bar explains this.
 
-Within a page, the High tab of the table lists at-capacity and high-usage records together. The tile separates them, so the count that has already run out is visible next to the count that is trending toward it.
+Within a page, the High usage tab of the table lists at-capacity and high-usage records together. The tile separates them, so the count that has already run out is visible next to the count that is trending toward it.
 
 Each bar shows its label, its count, and its share of the population. Shares are rounded to the nearest whole number. A share that would round to `0%` while records exist reads `<1%` instead, and a share that would round to `100%` without covering the whole population reads `>99%`. Ordinary shares are then nudged by at most one point each so the displayed figures total 100%; `<1%` and `>99%` shares sit outside that adjustment, so a tile carrying several of them can show figures that do not quite add up.
 
@@ -44,7 +44,7 @@ The **as of** label reports when the counts were recorded, not the period the da
 
 Two controls can appear in the toolbar, both off in a default installation:
 
-- **Filters**: present only when **Filter scope** is set to **All pages** in [[Settings]]. It opens the same app-wide filter dialog the pages use, without the per-column value filters and without the High/Low tabs.
+- **Filters**: present only when **Filter scope** is set to **All pages** in [[Settings]]. It opens the same app-wide filter dialog the pages use, without the per-column value filters and without the High usage / Low usage tabs.
 - The **scope dropdown**: present only when **Show the scope dropdown** is enabled in [[Settings]].
 
 Thresholds are not editable here; they belong to a page and are edited from it. A **Settings** button sits below the tiles and opens the dialog described in [[Settings]].
