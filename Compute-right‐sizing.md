@@ -1,12 +1,12 @@
 # Compute right-sizing
 
-The compute page reports on how well host CPU and memory sizing matches actual usage. Each row is one host. High surfaces hosts running hot, candidates to scale up or out; Low surfaces hosts barely used, candidates to downsize or consolidate; Normal lists in-scope hosts that tripped no threshold.
+The compute page reports on how well host CPU and memory sizing matches actual usage. Each row is one host. High usage surfaces hosts running hot, candidates to scale up or out; Low usage surfaces hosts barely used, candidates to downsize or consolidate; Normal lists in-scope hosts that tripped no threshold.
 
 ## Usage is measured over a window, not a moment
 
 A single CPU reading says little, so usage is summarized across the **measurement window** (14 days by default, set in [[Settings]]) and reported as a distribution: minimum, average, median, P95, and maximum. P95 is the figure most decisions rest on, because it captures busy periods without being thrown off by one spike the way the maximum can be.
 
-Out of the box a host is flagged when its **average or P95** crosses a threshold: CPU average 70% or P95 85% and memory average 75% or P95 85% for High; CPU average 30% or P95 40% and memory average 40% or P95 50% for Low, above a 64 GB memory floor. Which statistics participate, and whether one or all of them must cross, is configurable in [[Filtering and scope]].
+Out of the box a host is flagged when its **average or P95** crosses a threshold: CPU average 70% or P95 85% and memory average 75% or P95 85% for High usage; CPU average 30% or P95 40% and memory average 40% or P95 50% for Low usage, above a 64 GB memory floor. Which statistics participate, and whether one or all of them must cross, is configurable in [[Filtering and scope]].
 
 ## Columns
 
@@ -30,14 +30,14 @@ A host that has stopped reporting but still falls inside both windows appears su
 
 ## A maxed-out host is not guaranteed to appear
 
-A host whose CPU or memory P95 reaches 100% is reported as at capacity, ranks above ordinary high usage, and ignores the any/all match mode, but only if an enabled CPU or memory condition catches it first, and only if the host falls inside the High tab's CPU and memory limits. Turning the High CPU and memory filters off, or setting a limit the host falls outside of, keeps a saturated host off the list with no trace. This differs from disks, where reaching 100% surfaces regardless of thresholds and limits.
+A host whose CPU or memory P95 reaches 100% is reported as at capacity, ranks above ordinary high usage, and ignores the any/all match mode, but only if an enabled CPU or memory condition catches it first, and only if the host falls inside the High usage tab's CPU and memory limits. Turning the High usage CPU and memory filters off, or setting a limit the host falls outside of, keeps a saturated host off the list with no trace. This differs from disks, where reaching 100% surfaces regardless of thresholds and limits.
 
 ## One host, two metrics
 
-CPU and memory are judged independently and the row takes the more severe of the two outcomes, so a host that is high on CPU and low on memory appears in High. The row's title names the more severe reason only. Cell highlighting shows which of the two metrics drove the finding rather than which individual statistic crossed, so every CPU cell on a CPU-driven finding is highlighted. When the match mode is set to **Matches all conditions**, a high finding that only one metric supports is discarded, and a low finding on the other metric can then be what surfaces, so a host with high CPU can legitimately appear in Low under that mode.
+CPU and memory are judged independently and the row takes the more severe of the two outcomes, so a host that is high on CPU and low on memory appears in High usage. The row's title names the more severe reason only. Cell highlighting shows which of the two metrics drove the finding rather than which individual statistic crossed, so every CPU cell on a CPU-driven finding is highlighted. When the match mode is set to **Matches all conditions**, a high finding that only one metric supports is discarded, and a low finding on the other metric can then be what surfaces, so a host with high CPU can legitimately appear in Low usage under that mode.
 
 ## Examples
 
-For over-provisioned hosts, Low already flags hosts whose CPU and memory sit low. Switching the match mode to **Matches all conditions** requires both CPU and memory to be under threshold, which narrows the list to the safest downsizing candidates. Adding a vCPU limit drops small hosts where the saving is not worth the change.
+For over-provisioned hosts, Low usage already flags hosts whose CPU and memory sit low. Switching the match mode to **Matches all conditions** requires both CPU and memory to be under threshold, which narrows the list to the safest downsizing candidates. Adding a vCPU limit drops small hosts where the saving is not worth the change.
 
 For noisy-neighbour problems, adding the **CPU steal** column and sorting by it surfaces hosts waiting on CPU they cannot get. That usually indicates the underlying physical host is oversubscribed rather than the workload being too large, which is a placement issue rather than a sizing one.
