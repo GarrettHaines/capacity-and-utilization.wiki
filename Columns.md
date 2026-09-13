@@ -8,7 +8,7 @@ The dialog is titled **Columns** and opens on the tab currently in view. Its own
 
 Rows are dragged by the handle on the left to reorder, and the eye icon at the right of each row hides or shows that column. A hidden row appears subdued in the list.
 
-The layout is per tab. High, Low, and Normal each keep their own column order, their own hidden set, and their own custom columns, so a change to one leaves the others alone unless a custom column is explicitly copied across.
+The layout is per tab. High usage, Low usage, and Normal each keep their own column order, their own hidden set, and their own custom columns, so a change to one leaves the others alone unless a custom column is explicitly copied across.
 
 Built-in columns can be hidden but not removed; only custom columns carry a remove button. **Reset to defaults**, at the bottom of the dialog, restores that page's layout on all three tabs at once (order, hidden columns, and custom columns) and applies immediately without **Save**. Where an administrator has published a team default layout, the reset returns to that rather than to the built-in layout.
 
@@ -32,7 +32,7 @@ Two further controls refine the result. Each key in the chain has its own option
 
 ### Where a new column lands
 
-A new column always lands on the tab it was added from, and a reach control decides whether it is copied elsewhere. A metric column offers a single switch, **Add to every tab on this page**, on by default. A tag column offers **This tab**, **All tabs on this page**, or **All pages**, preselected from the **Filter scope** setting in [[Settings]], so the shipped default preselects **All tabs on this page**.
+A new column always lands on the tab it was added from, and **Add this column to** decides whether it is copied elsewhere: **All pages**, **All tabs on this page**, or **This tab only**. The choice is preselected from the **Filter scope** setting in [[Settings]], so the shipped default preselects **All tabs on this page**. The wider reaches suit tag columns: metrics are page-specific, so a compute metric copied onto the disk page shows a dash on every row.
 
 Any reach wider than the current tab drops an independent copy into each target, so editing or removing one copy later does not affect the others. A target that already has a column on the same source is skipped. The reach control appears only when adding; an existing column cannot be re-broadcast.
 
@@ -46,7 +46,7 @@ The pencil icon on a custom column reopens the same form with everything editabl
 
 Column headers sort. No sort arrow is set when a table opens, so the first click on a header sorts rather than reverses. Disk rows arrive ordered by fill level descending, or by projected time to full when a time-till-full condition is active and no percentage condition is; compute rows arrive in the order the query returned them. Changing the layout restores that arrival order, and so does switching tabs when the two tabs show different columns. With the default layouts they do not, so a sort carries across a tab switch.
 
-The last cell of each row holds an information button that opens a details dialog for that record, titled with the finding's reason. It repeats the host, mount path, operating system, and deployment, and adds the full evidence behind the finding: for compute, the CPU and memory spread with core counts; for disks, the fill percentage, growth rate, projected time to full, and IOPS figures.
+The last cell of each row holds an information button that opens a details dialog for that record, titled with the finding's reason. It repeats the host, mount path, operating system, and deployment, and adds the full evidence behind the finding: for compute, the CPU and memory spread with core counts; for disks, the filesystem type, fill percentage, growth rate, projected time to full, and IOPS figures.
 
 Host names link into the Dynatrace host view, and on the disk page a mount path links to that disk's detail drawer when the disk entity is known.
 
